@@ -1,0 +1,24 @@
+[Unit]
+Description=REABILITARE BELICCI booking API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/reabilitarebelicci
+EnvironmentFile=/etc/reabilitarebelicci.env
+Environment=PORT=3000
+Environment=SITE_ROOT=/var/www/reabilitarebelicci
+Environment=SITE_ORIGIN=https://reabilitarebelicci.md
+ExecStart=/usr/bin/node /opt/reabilitarebelicci/server.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/var/www/reabilitarebelicci
+
+[Install]
+WantedBy=multi-user.target
